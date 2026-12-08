@@ -11,7 +11,7 @@ import Foundation
 class GameViewModel {
     private var players: [Player]
     private let questionRepository: QuestionRepositoryProtocol
-    private let category: TriviaCategory
+    let category: TriviaCategory
     private var currentPlayerIndex = 0
     
     var turns: [Turn] = []
@@ -204,7 +204,7 @@ struct Turn {
 class SinglePlayerGameViewModel {
     let player: Player
     private let questionRepository: QuestionRepositoryProtocol
-    private let category: TriviaCategory
+    let category: TriviaCategory
     private var gameStartTime: Date?
     private var timer: Timer?
     

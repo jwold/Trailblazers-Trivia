@@ -23,7 +23,15 @@ struct TrailblazersTriviaApp: App {
 
     var body: some Scene {
         WindowGroup {
+            #if DEBUG
+            if let demo = ScreenshotDemo.fromLaunchArguments {
+                ScreenshotDemoView(demo: demo)
+            } else {
+                StartScreen()
+            }
+            #else
             StartScreen()
+            #endif
         }
     }
 }
