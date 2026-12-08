@@ -44,6 +44,11 @@ struct CouchModeGameScreen: View {
             questionRepository: JSONQuestionRepository()
         ))
     }
+
+    init(path: Binding<[Routes]>, viewModel: GameViewModel) {
+        self._path = path
+        self._gameViewModel = State(initialValue: viewModel)
+    }
     
     var body: some View {
         ZStack {
@@ -206,7 +211,13 @@ struct CouchModeGameScreen: View {
                     }
                     .padding(.trailing, 12)
                 }
-                
+
+                TrailOfTen(
+                    categoryName: gameViewModel.category.displayName,
+                    window: trailWindow
+                )
+                .padding(.horizontal, 24)
+
                 // Question Text
                 VStack(alignment: .leading, spacing: 12) {
                     Text(gameViewModel.currentQuestion.question)
@@ -218,7 +229,7 @@ struct CouchModeGameScreen: View {
                         .foregroundColor(GrayTheme.text)
                 }
                 .padding(.horizontal, 24)
-                .padding(.vertical, 24)
+                .padding(.bottom, 24)
                 .frame(maxWidth: .infinity)
                 
                 // Answer buttons
@@ -241,6 +252,13 @@ struct CouchModeGameScreen: View {
         }
     }
     
+    private var trailWindow: TrailWindow {
+        TrailWindow(
+            answered: gameViewModel.turns.map(\.wasCorrect),
+            currentResult: showResults ? selectedAnswer == gameViewModel.currentQuestion.answer : nil
+        )
+    }
+
     // MARK: - Answer Buttons
     private var answerButtonsView: some View {
         VStack(spacing: 16) {

@@ -43,6 +43,12 @@ struct GameScreen: View {
             questionRepository: JSONQuestionRepository()
         ))
     }
+
+    init(path: Binding<[Routes]>, viewModel: GameViewModel) {
+        self._path = path
+        self.category = viewModel.category
+        self._gameViewModel = State(initialValue: viewModel)
+    }
     
     var body: some View {
         ZStack {
@@ -160,7 +166,14 @@ struct GameScreen: View {
                         }
                         .padding(.trailing, 12)
                     }
-                    
+
+                    TrailOfTen(
+                        categoryName: category.displayName,
+                        window: TrailWindow(answered: gameViewModel.turns.map(\.wasCorrect))
+                    )
+                    .padding(.horizontal, 24)
+                    .padding(.top, 8)
+
                     // Question Text - always visible
                     VStack(alignment: .leading, spacing: 12) {
                         Text(gameViewModel.currentQuestion.question)
@@ -172,7 +185,7 @@ struct GameScreen: View {
                             .foregroundColor(GrayTheme.text)
                     }
                     .padding(.horizontal, 24)
-                    .padding(.vertical, 24)
+                    .padding(.bottom, 24)
                     
                     // Answer Options - Correct (blurred) and Incorrect
                     VStack(spacing: 16) {

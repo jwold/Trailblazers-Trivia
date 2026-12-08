@@ -33,6 +33,11 @@ struct SinglePlayerGameScreen: View {
             questionRepository: JSONQuestionRepository()
         ))
     }
+
+    init(path: Binding<[Routes]>, viewModel: SinglePlayerGameViewModel) {
+        self._path = path
+        self._singlePlayerViewModel = State(initialValue: viewModel)
+    }
     
     var body: some View {
         ZStack {
@@ -116,7 +121,13 @@ struct SinglePlayerGameScreen: View {
                     }
                     .padding(.trailing, 12)
                 }
-                
+
+                TrailOfTen(
+                    categoryName: singlePlayerViewModel.category.displayName,
+                    window: trailWindow
+                )
+                .padding(.horizontal, 24)
+
                 // Question Text - simplified without loading checks
                 VStack(alignment: .leading, spacing: 12) {
                     Text(singlePlayerViewModel.currentQuestion.question)
@@ -131,7 +142,7 @@ struct SinglePlayerGameScreen: View {
                         .animation(.easeInOut(duration: 0.3), value: singlePlayerViewModel.currentQuestion.id)
                 }
                 .padding(.horizontal, 24)
-                .padding(.vertical, 24)
+                .padding(.bottom, 24)
                 
                 // Answer buttons right below question card
                 if shouldShowAnswerButtons() {
@@ -153,6 +164,14 @@ struct SinglePlayerGameScreen: View {
         }
     }
     
+    private var trailWindow: TrailWindow {
+        let results = singlePlayerViewModel.turns.map(\.wasCorrect)
+        if singlePlayerViewModel.showResults, let last = results.last {
+            return TrailWindow(answered: Array(results.dropLast()), currentResult: last)
+        }
+        return TrailWindow(answered: results)
+    }
+
     private func shouldShowAnswerButtons() -> Bool {
         return !singlePlayerViewModel.currentAnswerOptions.isEmpty &&
                !singlePlayerViewModel.currentQuestion.question.isEmpty
