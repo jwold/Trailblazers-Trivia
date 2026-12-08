@@ -229,7 +229,7 @@ struct CouchModeGameScreen: View {
                         .foregroundColor(GrayTheme.text)
                 }
                 .padding(.horizontal, 24)
-                .padding(.vertical, 24)
+                .padding(.bottom, 24)
                 .frame(maxWidth: .infinity)
                 
                 // Answer buttons

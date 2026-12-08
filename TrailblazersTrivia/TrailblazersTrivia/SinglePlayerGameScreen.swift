@@ -142,7 +142,7 @@ struct SinglePlayerGameScreen: View {
                         .animation(.easeInOut(duration: 0.3), value: singlePlayerViewModel.currentQuestion.id)
                 }
                 .padding(.horizontal, 24)
-                .padding(.vertical, 24)
+                .padding(.bottom, 24)
                 
                 // Answer buttons right below question card
                 if shouldShowAnswerButtons() {

@@ -185,7 +185,7 @@ struct GameScreen: View {
                             .foregroundColor(GrayTheme.text)
                     }
                     .padding(.horizontal, 24)
-                    .padding(.vertical, 24)
+                    .padding(.bottom, 24)
                     
                     // Answer Options - Correct (blurred) and Incorrect
                     VStack(spacing: 16) {
